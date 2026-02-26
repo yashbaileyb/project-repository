@@ -46,3 +46,35 @@ module "NodeGroup" {
   PRI_SUB4_ID      = module.VPC.PRI_SUB4_ID
   EKS_CLUSTER_NAME = module.EKS.EKS_CLUSTER_NAME
 }
+
+# create DynamoDB for persistent storage
+module "DynamoDB" {
+  source      = "../modules/DynamoDB"
+  environment = var.environment
+}
+
+# ============ Outputs ============
+output "eks_cluster_name" {
+  description = "EKS Cluster Name"
+  value       = module.EKS.EKS_CLUSTER_NAME
+}
+
+output "vpc_id" {
+  description = "VPC ID"
+  value       = module.VPC.VPC_ID
+}
+
+output "dynamodb_table_name" {
+  description = "DynamoDB Table Name"
+  value       = module.DynamoDB.dynamodb_table_name
+}
+
+output "dynamodb_table_arn" {
+  description = "DynamoDB Table ARN"
+  value       = module.DynamoDB.dynamodb_table_arn
+}
+
+output "region" {
+  description = "AWS Region"
+  value       = var.REGION
+}
